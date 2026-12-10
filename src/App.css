@@ -1,0 +1,372 @@
+#form_page {
+  width: 100dvw;
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+
+  .form_container {
+    width: 450px;
+    padding: 20px;
+    background: var(--cream);
+    border-radius: 10px;
+
+    h2 {
+      text-align: center;
+      padding-block-end: 20px;
+      font-size: 2rem;
+    }
+
+    .login_error {
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #8f2727;
+      color: var(--white);
+    }
+
+    .input_field {
+      display: grid;
+      padding-block-end: 15px;
+      gap: 5px;
+
+      input {
+        height: 40px;
+        width: 100%;
+        background: transparent;
+        padding-inline: 10px;
+        outline: none;
+        border: 1px solid;
+        font-family: inherit;
+        font-size: inherit;
+        cursor: pointer;
+      }
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .form_container {
+      background: var(--forest-green);
+    }
+  }
+}
+
+.loading_screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+
+.loading_spinner {
+  width: 56px;
+  height: 56px;
+  border: 5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: loading_spinner_rotate 0.8s linear infinite;
+}
+
+@keyframes loading_spinner_rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .loading_screen {
+    color: var(--old-lace);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading_spinner {
+    animation: none;
+  }
+}
+
+#main_page_content {
+  position: relative;
+  height: calc(100dvh - 100px);
+  overflow: auto;
+  padding: 30px;
+}
+
+#events_container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+
+  .event {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 10px;
+    max-width: 300px;
+
+    h3 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    .image_container {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f1f120;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      position: relative;
+
+      .event_actions {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: black;
+        height: 40px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+
+        button {
+          border: none;
+          outline: none;
+        }
+      }
+    }
+  }
+}
+
+#main_pop_up {
+  .form_container {
+    width: 100%;
+    max-height: 600px;
+    overflow: auto;
+
+    form {
+      display: grid;
+      gap: 20px;
+
+      .form_field {
+        display: grid;
+        gap: 5px;
+
+        label {
+          font-size: inherit;
+        }
+
+        input {
+          height: 45px;
+          padding-inline: 15px;
+          border: none;
+          outline: none;
+          font-family: inherit;
+          transition: 0.3s;
+          font-size: inherit;
+
+          &[type="submit"] {
+            background: var(--cream);
+            cursor: pointer;
+          }
+        }
+
+        textarea {
+          width: 100%;
+          min-height: 250px;
+          padding: 10px;
+          font-family: inherit;
+          border: none;
+          outline: none;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          input[type="submit"] {
+            background: var(--black);
+          }
+        }
+
+        &.image {
+          width: 100%;
+          height: 200px;
+          border: 4px solid;
+          border-style: dashed;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          overflow: hidden;
+
+          label {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            place-content: center;
+          }
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+          }
+
+          i {
+            font-size: 3rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.event_display_container {
+  overflow: hidden;
+  width: 100%;
+  display: grid;
+  gap: 15px;
+
+  .event_details {
+    display: grid;
+    gap: 5px;
+    font-size: inherit;
+  }
+
+  .image_container {
+    width: 100%;
+    height: 300px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+}
+
+.error_bubble {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #8f2727;
+  color: var(--white);
+  box-shadow: 0 8px 24px #00000030;
+  transform: translateX(-50%);
+  animation: error_bubble_enter 0.25s ease-out;
+
+  > i {
+    font-size: 1.3rem;
+  }
+
+  p {
+    flex: 1;
+  }
+
+  button {
+    background: transparent;
+    color: inherit;
+    font-size: 1.25rem;
+  }
+}
+
+@keyframes error_bubble_enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error_bubble {
+    animation: none;
+  }
+}
+
+#transactions_display {
+  width: 100%;
+
+  tr {
+    height: 50px;
+    text-align: center;
+  }
+
+  tr:nth-child(even) {
+    background: #00000030;
+  }
+
+  th {
+    padding-inline: 10px;
+  }
+}
+
+#publishing_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+  .publishing {
+    width: 100%;
+    max-width: 350px;
+
+    .image_container {
+      width: 100%;
+      aspect-ratio: 3/2;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+}
+
+.honoree_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 30px;
+
+  .honoree {
+    max-width: 300px;
+    margin-inline-start: 0;
+    display: grid;
+
+    .image_container {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #121212;
+      margin-bottom: 10px;
+    }
+
+    .content {
+
+    }
+  }
+}
